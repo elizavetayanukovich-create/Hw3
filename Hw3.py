@@ -180,3 +180,55 @@ elif chosen_task == "7":
         elif day == 4 and month == 11:
             print("Праздник: День народного единства")
             prazdnik = "yes"
+elif chosen_task == "8":
+    rome = input("Введите римское число (I - XXXIX): ")
+    arab = 0
+    if rome[0] == 'X':
+        arab = 10
+    elif rome[0] == 'V' or rome[0] == 'I':
+        arab = 0
+    else:
+        print("Ошибка: первый символ должен быть X, V или I")
+    if len(rome) == 2:
+        if rome[0] == 'X' and rome[1] == 'X':
+            arab = 20
+        elif rome[0] == 'X' and rome[1] == 'V':
+            arab = 15
+        elif rome[0] == 'X' and rome[1] == 'I':
+            arab = 11
+        elif rome[0] == 'V' and rome[1] == 'I':
+            arab = 6
+        elif rome == 'IV':
+            arab = 4
+        elif rome == 'IX':
+            arab = 9
+    if len(rome) == 3:
+        if rome[0] == 'X' and rome[1] == 'X' and rome[2] == 'X':
+            arab = 30
+        elif rome[0] == 'X' and rome[1] == 'X' and rome[2] == 'V':
+            arab = 25
+        elif rome[0] == 'X' and rome[1] == 'X' and rome[2] == 'I':
+            arab = 21
+        elif rome[0] == 'X' and rome[1] == 'V' and rome[2] == 'I':
+            arab = 16
+        elif rome == 'XXV':
+            arab = 25
+        elif rome == 'XXI':
+            arab = 21
+    if len(rome) == 4:
+        if rome == 'XXXI':
+            arab = 31
+        elif rome == 'XXXV':
+            arab = 35
+        elif rome == 'XXXV':
+            arab = 35
+        elif rome == 'XXVI':
+            arab = 26
+        elif rome == 'XXIV':
+            arab = 24
+        elif rome == 'XXIX':
+            arab = 29
+    if arab > 0:
+        print("Арабское число:", arab)
+    else:
+        print("Не удалось распознать число")
