@@ -134,3 +134,49 @@ elif chosen_task == "6":
             print("Ошибка: некорректное значение для y")
     else:
         print("Ошибка: некорректное значение для x")
+elif chosen_task == "7":
+    day = input("Введите день: ")
+    month = input("Введите месяц: ")
+    year = input("Введите год: ")
+    if day.isdigit() and month.isdigit() and year.isdigit():
+        day = int(day)
+        month = int(month)
+        year = int(year)
+        if month < 1 or month > 12:
+            print("Некорректная дата: месяца не существует")
+        if month == 1 or month == 3 or month == 5 or month == 7 or month == 8 or month == 10 or month == 12:
+            if day < 1 or day > 31:
+                print("Некорректная дата: в этом месяце 31 день")
+        if month == 4 or month == 6 or month == 9 or month == 11:
+            if day < 1 or day > 30:
+                print("Некорректная дата: в этом месяце 30 дней")
+        if month == 2:
+            if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+                visokos = "да"
+            else:
+                visokos = "да"
+            if visokos == "да":
+                if day < 1 or day > 29:
+                    print("Некорректная дата: в феврале високосного года 29 дней")
+            else:
+                if day < 1 or day > 28:
+                    print("Некорректная дата: в феврале невисокосного года 28 дней")
+        prazdnik = "no"
+        if day == 1 and month == 1:
+            print("Праздник: Новый год")
+            prazdnik = "yes"
+        elif day == 23 and month == 2:
+            print("Праздник: День защитника Отечества")
+            prazdnik = "yes"
+        elif day == 8 and month == 3:
+            print("Праздник: Международный женский день")
+            prazdnik = "yes"
+        elif (day == 1 or day == 2) and month == 5:
+            print("Праздник: Праздник Весны и Труда")
+            prazdnik = "yes"
+        elif day == 9 and month == 5:
+            print("Праздник: День Победы")
+            prazdnik = "yes"
+        elif day == 4 and month == 11:
+            print("Праздник: День народного единства")
+            prazdnik = "yes"
