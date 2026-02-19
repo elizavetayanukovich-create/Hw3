@@ -27,3 +27,31 @@ if chosen_task == "1":
         print("Пароль верный")
     else:
         print("Пароль неверный")
+elif chosen_task == "2":
+    a = input("Введите длину первой стороны: ")
+    b= input("Введите длину второй стороны: ")
+    c = input("Введите длину третьей стороны: ")
+    if a.isdigit() or ((a.count('.') == 1)
+                                  and a.split('.')[0].isdigit()
+                                  and a.split('.')[1].isdigit()):
+        first_number = float(a)
+        if b.isdigit() or ((b.count('.') == 1)
+                                       and b.split('.')[0].isdigit()
+                                       and b.split('.')[1].isdigit()):
+            second_number = float(b)
+            if c.isdigit() or ((c.count('.') == 1)
+                               and c.split('.')[0].isdigit()
+                               and c.split('.')[1].isdigit()):
+                third_number = float(c)
+                if (first_number + second_number > third_number
+                        and first_number + third_number > second_number
+                        and second_number + third_number > first_number):
+                    print("Треугольник существует")
+                    if a==b==c:
+                        print("Равносторонний треугольник")
+                    elif a==b or a==c:
+                        print("Равнобедренный треугольник")
+                    else:
+                        print("Разносторонний треугольник")
+                else:
+                    print("Нет такого треугольника")
