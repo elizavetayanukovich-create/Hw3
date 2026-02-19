@@ -232,3 +232,51 @@ elif chosen_task == "8":
         print("Арабское число:", arab)
     else:
         print("Не удалось распознать число")
+elif chosen_task == "9":
+    print("Введите данные медицинского обследования:")
+    cholesterol = float(input("Уровень холестерина: "))
+    sugar = float(input("Уровень сахара: "))
+    weight = float(input("Вес (кг): "))
+    height = float(input("Рост (м): "))
+    pressure_up = int(input("Верхнее давление: "))
+    pressure_down = int(input("Нижнее давление: "))
+    age = int(input("Возраст: "))
+    smoking = input("Курение (да/нет): ")
+    imt = weight / (height * height)
+    print("ИМТ =", imt)
+    if imt < 16:
+        print("Риск: критический (очень низкий вес)")
+    elif imt > 40:
+        print("Риск: критический (очень высокий вес)")
+    else:
+        otkloneniya = 0
+        silnoe = 0
+        if cholesterol >= 5.2:
+            otkloneniya = otkloneniya + 1
+            if cholesterol > 6.5:
+                silnoe = 1
+        if sugar >= 5.5:
+            otkloneniya = otkloneniya + 1
+            if sugar > 7.0:
+                silnoe = 1
+        if imt < 18.5 or imt > 24.9:
+            otkloneniya = otkloneniya + 1
+            if imt > 30:
+                silnoe = 1
+        if pressure_up < 110 or pressure_up > 140:
+            otkloneniya = otkloneniya + 1
+            if pressure_up > 140:
+                silnoe = 1
+        if smoking == "да":
+            otkloneniya = otkloneniya + 1
+        print("Отклонений:", otkloneniya)
+        if otkloneniya >= 4 and smoking == "да":
+            print("Риск: критический")
+        elif otkloneniya >= 3 or silnoe >= 1:  # теперь silnoe всегда определена
+            print("Риск: высокий")
+        elif otkloneniya >= 1 or age > 45:
+            print("Риск: умеренный")
+        else:
+            print("Риск: низкий")
+else:
+    print("Goodbye!")
