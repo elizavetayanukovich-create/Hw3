@@ -55,3 +55,13 @@ elif chosen_task == "2":
                         print("Разносторонний треугольник")
                 else:
                     print("Нет такого треугольника")
+elif chosen_task == "3":
+    year = input("Введите год: ")
+    if year.isdigit() :
+        year = int(year)
+        if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+            print("Год високосный")
+        else:
+            print("Год не високосный")
+    else:
+        print("Введите корректное число")
