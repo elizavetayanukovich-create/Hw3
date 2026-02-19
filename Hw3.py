@@ -105,3 +105,32 @@ elif chosen_task == "5":
             print("Введите число от 1 до 8")
     else:
         print("Введите корректное число")
+elif chosen_task == "6":
+    x = input("Введите координату точки (x): ")
+    y = input("Введите координату точки (y): ")
+    if x.isdigit() or ((x.count('.') == 1)
+                       and x.split('.')[0].isdigit()
+                       and x.split('.')[1].isdigit()):
+        first_number = float(x)
+        if y.isdigit() or ((y.count('.') == 1)
+                           and y.split('.')[0].isdigit()
+                           and y.split('.')[1].isdigit()):
+            second_number = float(y)
+            if first_number > 0:
+                if second_number > 0:
+                    print("Первая четверть")
+                elif second_number < 0:
+                    print("Четвертая четверть")
+            elif first_number < 0:
+                if second_number > 0:
+                    print("Вторая четверть")
+                elif second_number < 0:
+                    print("Третья четверть")
+            elif first_number == 0 and second_number == 0:
+                print("Точка находится в координате (0,0)")
+            else :
+                print("Точка находится на оси")
+        else:
+            print("Ошибка: некорректное значение для y")
+    else:
+        print("Ошибка: некорректное значение для x")
