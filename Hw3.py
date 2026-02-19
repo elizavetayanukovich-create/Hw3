@@ -65,3 +65,24 @@ elif chosen_task == "3":
             print("Год не високосный")
     else:
         print("Введите корректное число")
+elif chosen_task == "4":
+    x1 = input("Введите первую координату x1 (от 1 до 8): ")
+    y1 = input("Введите вторую координату y1 (от 1 до 8): ")
+    x2 = input("Введите третью координату x2 (от 1 до 8): ")
+    y2 = input("Введите четвертую координату y2 (от 1 до 8): ")
+    if x1.isdigit() and y1.isdigit() and x2.isdigit() and y2.isdigit() :
+        x1 = int(x1)
+        x2 = int(x2)
+        y1 = int(y1)
+        y2 = int(y2)
+        if 1 <= x1 <= 8 and 1 <= y1 <= 8 and 1 <= x2 <= 8 and 1 <= y2 <= 8:
+            dx = abs(x1 - x2)
+            dy = abs(y1 - y2)
+            if (dx == 1 and dy == 2) or (dx == 2 and dy == 1) :
+                print("Конь смог попасть с одной клетки на другую")
+            else:
+                print("Конь не смог попасть с одной клетки на другую")
+        else:
+            print("Введите число от 1 до 8")
+    else:
+        print("Введите корректное число")
